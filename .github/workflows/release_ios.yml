@@ -52,7 +52,10 @@ jobs:
           filter: tree:0
           submodules: recursive
 
+      # On the self-hosted runner the machine's own toolchain is used: Xcode, node, yarn, python3 (with six), jq,
+      # the ns cli and bundler must already be installed. setup-xcode and the python installer need sudo.
       - uses: maxim-lobanov/setup-xcode@7f352e61cbe8130c957c3bc898c4fb025784ea1e
+        if: inputs.runner != 'true'
         with:
           xcode-version: 27
 
@@ -68,24 +71,29 @@ jobs:
           git config pull.rebase false
 
       - name: setup node
+        if: inputs.runner != 'true'
         uses: actions/setup-node@v4
         with:
           node-version: lts/*
 
       - name: Install Python
+        if: inputs.runner != 'true'
         uses: actions/setup-python@v4
         with:
           python-version: 3.12
       
       - name: install jq
+        if: inputs.runner != 'true'
         run: brew install jq
       
       - name: Enable CorePack
+        if: inputs.runner != 'true'
         run: |
           corepack enable 
           yarn config get globalFolder # the yarn command will ensure the correct yarn version is downloaded and installed
 
       - name: Install NativeScript
+        if: inputs.runner != 'true'
         run: |
           python3 -m pip install --upgrade pip six
           npm i -g @akylas/nativescript-cli --ignore-scripts --legacy-peer-deps
@@ -99,6 +107,7 @@ jobs:
 
       - uses: actions/cache@v4
         name: Handle Gem Cache
+        if: inputs.runner != 'true'
         id: gem-cache # use this to check for `cache-hit` (`steps.gem-cache.outputs.cache-hit != 'true'`)
         with:
           path: vendor
@@ -118,6 +127,7 @@ jobs:
 
       - uses: actions/cache@v4
         name: Handle node_modules Cache
+        if: inputs.runner != 'true'
         id: node_modules # use this to check for `cache-hit` (`steps.yarn-cache.outputs.cache-hit != 'true'`)
         with:
           path: node_modules
