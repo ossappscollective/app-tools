@@ -43,7 +43,7 @@ jobs:
   release:
     permissions:
       contents: write
-    runs-on: ${{ inputs.runner == 'true' && 'self-hosted-mbpro' || (vars.RELEASE_RUNNER || 'macos-15') }}
+    runs-on: ${{ inputs.runner == 'true' && 'self-hosted-mbpro' || (vars.RELEASE_RUNNER || 'macos-26') }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
