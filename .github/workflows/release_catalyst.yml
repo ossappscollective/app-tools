@@ -28,12 +28,17 @@ on:
         default: 'true'
         required: false
         type: string
+      runner:
+        description: "Build on the self-hosted macOS runner"
+        default: 'false'
+        required: false
+        type: string
 
 jobs:
   release:
     permissions:
       contents: write
-    runs-on: macos-15
+    runs-on: ${{ inputs.runner == 'true' && 'self-hosted-mbpro' || (vars.RELEASE_RUNNER || 'macos-26') }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
